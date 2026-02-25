@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Details — S. Pooja</title>
+
+<style>
+:root{
+  --bg:#0f172a;
+  --card:#1f1b24;
+  --accent:#ef4444;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --transition:1s;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:system-ui,sans-serif;
+  background:linear-gradient(135deg,#0f172a,#111);
+  color:var(--text);
+}
+
+header{
+  padding:28px;
+  text-align:center;
+  border-bottom:1px solid #1f2937;
+}
+
+header h1{margin:0;color:var(--accent);}
+header span{color:var(--muted);}
+
+.layout{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:240px 1fr 240px;
+  gap:20px;
+  padding:24px;
+}
+
+.sidebar,.content,.photo-card{
+  background:var(--card);
+  border:1px solid #1f2937;
+  border-radius:14px;
+  padding:14px;
+  position:sticky;
+  top:16px;
+  height:fit-content;
+}
+
+.nav{display:grid;gap:8px;}
+.nav button{
+  all:unset;
+  padding:10px 12px;
+  border-radius:10px;
+  background:#0b1326;
+  border:1px solid #1f2937;
+  cursor:pointer;
+}
+.nav button.active{
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px rgba(239,68,68,.2) inset;
+}
+
+.content{
+  position:relative;
+  min-height:420px;
+  overflow:hidden;
+}
+
+.section{
+  position:absolute;
+  inset:0;
+  left:100%;
+  opacity:0;
+  transition:all var(--transition);
+}
+
+.section.active{
+  left:0;
+  opacity:1;
+}
+.section.prev{
+  left:-100%;
+  opacity:0;
+}
+
+h2{text-align:center;color:var(--accent);}
+
+.grid{display:grid;gap:10px;}
+
+.item{
+  background:#0b1326;
+  border:1px solid #1f2937;
+  border-radius:10px;
+  padding:10px 12px;
+}
+
+.label{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* EDUCATION TABLE BOX STYLE */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:12px;
+}
+th,td{
+  border:1px solid #1f2937;
+  padding:8px 12px;
+}
+th{
+  background:#0b1326;
+  color:var(--accent);
+}
+
+/* PHOTO */
+.photo{
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:12px;
+  border:1px solid #1f2937;
+  overflow:hidden;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1s, box-shadow 1s;
+}
+
+/* MOBILE */
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar,.photo-card{position:static;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Personal Details</h1>
+  <span>S. Pooja</span>
+</header>
+
+<main class="layout">
+
+<!-- MENU -->
+<aside class="sidebar">
+  <nav class="nav" id="menu">
+    <button class="active" data-target="personal">Personal</button>
+    <button data-target="education">Education</button>
+    <button data-target="skills">Skills</button>
+    <button data-target="contact">Contact</button>
+  </nav>
+</aside>
+
+<!-- CONTENT -->
+<section class="content">
+
+<!-- PERSONAL -->
+<div class="section active" id="personal">
+  <h2>Personal Details</h2>
+  <div class="grid">
+    <div class="item"><div class="label">Name</div>S. Pooja</div>
+    <div class="item"><div class="label">DOB</div>18/07/2007</div>
+    <div class="item"><div class="label">Father Name</div>K.S. Siva Moorthy</div>
+    <div class="item"><div class="label">Mother Name</div>S. Sorna Kumari</div>
+  </div>
+</div>
+
+<!-- EDUCATION (BOX STYLE BACK) -->
+<div class="section" id="education">
+  <h2>Education</h2>
+
+  <h3>School</h3>
+  <table>
+    <tr>
+      <th>School Name</th>
+      <th>10th Marks</th>
+      <th>12th Marks</th>
+    </tr>
+    <tr>
+      <td>Everest Mariappa Nadar Hr.Sec.School, Kovilpatti</td>
+      <td>408</td>
+      <td>438</td>
+    </tr>
+  </table>
+
+  <h3>College</h3>
+  <table>
+    <tr>
+      <th>College Name</th>
+      <th>1st Sem</th>
+      <th>2nd Sem</th>
+      <th>3rd Sem</th>
+    </tr>
+    <tr>
+      <td>G. Venkataswamy Naidu College, Kovilpatti</td>
+      <td>84%</td>
+      <td>95%</td>
+      <td>92%</td>
+    </tr>
+  </table>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div class="item">Python</div>
+    <div class="item">C++</div>
+    <div class="item">HTML / CSS</div>
+    <div class="item">JavaScript</div>
+    <div class="item">React</div>
+  </div>
+</div>
+
+<!-- CONTACT (EMAIL BACK) -->
+<div class="section" id="contact">
+  <h2>Contact</h2>
+  <div class="grid">
+    <div class="item"><div class="label">Name</div>S. Pooja</div>
+    <div class="item"><div class="label">Mobile</div>+91 9876543210</div>
+    <div class="item"><div class="label">Email</div>poojashanthi18@gmail.com</div>
+  </div>
+</div>
+
+</section>
+
+<!-- PHOTO -->
+<aside class="photo-card">
+  <div class="photo">
+    <img id="photo" src="pooja.jpg" alt="Pooja Photo">
+  </div>
+</aside>
+
+</main>
+
+<script>
+const buttons=document.querySelectorAll('#menu button');
+const photo=document.getElementById('photo');
+let current='personal';
+
+buttons.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target=btn.dataset.target;
+    if(target===current) return;
+
+    buttons.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.getElementById(current).classList.remove('active');
+    document.getElementById(current).classList.add('prev');
+
+    document.getElementById(target).classList.add('active');
+    document.getElementById(target).classList.remove('prev');
+
+    photo.style.transform="rotate(360deg)";
+    photo.style.boxShadow="0 0 25px rgba(239,68,68,.7)";
+    setTimeout(()=>{
+      photo.style.transform="rotate(0)";
+      photo.style.boxShadow="none";
+    },1000);
+
+    current=target;
+  });
+});
+</script>
+
+</body>
+</html>
